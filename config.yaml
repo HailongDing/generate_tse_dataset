@@ -1,0 +1,33 @@
+# TSE Dataset Generation Configuration
+
+# Dataset paths
+librispeech_path: "/data/LibriSpeech"
+wham_noise_path: "/data/wham_noise"
+audio_output_path: "/data/tse_audio_dataset"  # External folder for audio files
+metadata_output_path: "./metadata"  # Local folder for metadata files
+
+# Audio parameters
+sample_rate: 8000
+max_audio_length: 3.0  # seconds
+snr_range: [0, 20]  # dB range for noise
+
+# Dataset sizes
+dataset_sizes:
+  train: 10000
+  validation: 3000
+  test: 1000
+
+# LibriSpeech subsets to use
+librispeech_subsets:
+  train: ["train-clean-360", "train-clean-100"]
+  validation: ["dev-clean"]
+  test: ["test-clean"]
+
+# WHAM noise subsets
+wham_subsets:
+  train: "tr"
+  validation: "cv" 
+  test: "tt"
+
+# Parallel processing settings
+max_workers: null  # null = use all CPU cores, or specify number (e.g., 4)

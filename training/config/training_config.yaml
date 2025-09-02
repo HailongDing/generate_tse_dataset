@@ -1,0 +1,81 @@
+# TSE Training Configuration
+
+# Dataset paths
+dataset:
+  metadata_path: "metadata"  # Path to metadata files (relative to project root)
+  audio_root: "/data/tse_audio_dataset"  # Root path for audio files
+  
+# Model configuration
+model:
+  name: "USEFSepMambaCausal"
+  dim: 64
+  kernel_sizes: [16, 16, 16]
+  strides: [2, 2, 2]
+  num_blocks: 6
+  act_fn: "relu"
+  nhead: 8
+  dropout: 0.1
+
+# Training parameters
+training:
+  batch_size: 1
+  learning_rate: 0.0001
+  num_epochs: 100
+  optimizer: "adam"
+  scheduler:
+    type: "step"
+    step_size: 30
+    gamma: 0.5
+  
+  # Loss function weights
+  loss_weights:
+    si_sdr: 1.0
+    speaker_loss: 0.1
+  
+  # Early stopping
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+
+# Audio processing
+audio:
+  sample_rate: 8000
+  n_fft: 512
+  hop_length: 256
+  win_length: 512
+  
+# Data loading
+dataloader:
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
+  drop_last: true
+  
+  # Dataset subset configuration
+  use_subset: false
+  subset_fraction: 0.25  # Use 1/4 of the dataset
+
+# Validation
+validation:
+  frequency: 1  # Validate every N epochs
+  metrics: ["si_sdr", "sdr", "sir", "sar"]
+
+# Checkpointing
+checkpoint:
+  save_dir: "./checkpoints"
+  save_frequency: 5  # Save every N epochs
+  keep_best: true
+  keep_last: 3
+
+# Logging
+logging:
+  log_dir: "./logs"
+  tensorboard: true
+  wandb:
+    enabled: false
+    project: "tse_training"
+    entity: null
+
+# Hardware
+device: "cuda"  # Switch back to CUDA now that mamba-ssm is working
+mixed_precision: false  # Keep mixed precision disabled for stability
